@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTE Service Bureau Research | June 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0d1b2a;--navy2:#1e2c55;--red:#7d0d08;--red2:#c0392b;--gold:#E8A020;--off:#f4f5f7;--white:#fff;--gray:#6b7280;--border:#dde3ed;--text:#1a2535;--light:#B8C4D8}
+body{font-family:'Barlow',sans-serif;background:var(--off);color:var(--text);min-height:100vh}
+.hdr{background:var(--navy);padding:28px 48px;border-bottom:3px solid var(--red)}
+.hdr-top{display:flex;align-items:center;justify-content:space-between}
+.hdr-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:24px;color:#fff;letter-spacing:2px;text-transform:uppercase}
+.hdr-logo span{color:var(--red2)}
+.hdr-badge{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.hdr-title{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:#fff;margin-top:14px;line-height:1.1}
+.hdr-sub{font-size:14px;color:var(--light);margin-top:6px}
+.nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 48px;display:flex;overflow-x:auto;position:sticky;top:0;z-index:100}
+.nav-btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:1.5px;color:var(--gray);background:none;border:none;border-bottom:3px solid transparent;padding:14px 18px 11px;cursor:pointer;transition:all .2s;white-space:nowrap;text-transform:uppercase}
+.nav-btn:hover{color:var(--navy)}
+.nav-btn.active{color:var(--navy);border-bottom-color:var(--red2)}
+.main{max-width:960px;margin:0 auto;padding:32px 32px 60px}
+.panel{display:none}
+.panel.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.section-sub{font-size:14px;color:var(--gray);margin-bottom:20px}
+.card{background:var(--white);border-radius:8px;padding:20px 22px;border:1px solid var(--border);margin-bottom:14px}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--navy2);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.card-body{font-size:13.5px;line-height:1.7;color:#374151}
+.card-body strong{color:var(--navy)}
+.highlight{background:var(--navy);border-radius:8px;padding:20px 22px;margin-bottom:14px;color:#fff}
+.highlight .card-title{color:var(--gold)}
+.highlight .card-body{color:var(--light);font-size:13.5px;line-height:1.7}
+.highlight .card-body strong{color:#fff}
+.alert{background:#fde8e8;border-left:4px solid var(--red2);padding:14px 18px;border-radius:0 6px 6px 0;margin-bottom:14px;font-size:13px;line-height:1.6;color:#6b2020}
+.alert strong{color:var(--red2)}
+.success{background:#e8f5e9;border-left:4px solid #27ae60;padding:14px 18px;border-radius:0 6px 6px 0;margin-bottom:14px;font-size:13px;line-height:1.6;color:#1b5e20}
+.success strong{color:#1b5e20}
+.gold-box{background:#fdf6e3;border-left:4px solid var(--gold);padding:14px 18px;border-radius:0 6px 6px 0;margin-bottom:14px;font-size:13px;line-height:1.6;color:#5a4e2f}
+.gold-box strong{color:var(--navy)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.compare-card{background:var(--white);border-radius:8px;padding:18px;border:1px solid var(--border)}
+.compare-card.featured{border:2px solid var(--red2);position:relative}
+.compare-card.featured::after{content:'RECOMMENDED';position:absolute;top:-10px;right:12px;background:var(--red2);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;padding:3px 8px;border-radius:3px}
+.compare-name{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.compare-price{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--red2)}
+.compare-price span{font-size:13px;font-weight:400;color:var(--gray)}
+.compare-detail{font-size:12.5px;line-height:1.6;color:#555;margin-top:8px}
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.num-card{background:var(--white);border-radius:8px;padding:16px;border:1px solid var(--border);text-align:center}
+.num-val{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;color:var(--red2);line-height:1}
+.num-lbl{font-size:11px;font-weight:600;color:var(--gray);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+.divider{height:1px;background:var(--border);margin:24px 0}
+.footer{font-size:11px;color:var(--gray);text-align:center;margin-top:32px;line-height:1.6}
+@media(max-width:700px){.hdr{padding:20px 16px}.nav{padding:0 8px}.main{padding:20px 14px}.compare-grid{grid-template-columns:1fr}.num-grid{grid-template-columns:1fr}.hdr-title{font-size:26px}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-logo">BIZ TAX <span>EXPERTS</span></div>
+    <div class="hdr-badge">Research Project &middot; June 2026</div>
+  </div>
+  <div class="hdr-title">Service Bureau: How BTE Can Become a Platform for Tax Preparers</div>
+  <div class="hdr-sub">Comprehensive analysis of platforms, costs, compliance, revenue opportunities, and recruitment models</div>
+</header>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="show(0)">Overview</button>
+  <button class="nav-btn" onclick="show(1)">Platforms</button>
+  <button class="nav-btn" onclick="show(2)">Startup</button>
+  <button class="nav-btn" onclick="show(3)">Costs</button>
+  <button class="nav-btn" onclick="show(4)">Revenue</button>
+  <button class="nav-btn" onclick="show(5)">Compliance</button>
+  <button class="nav-btn" onclick="show(6)">Recruitment</button>
+  <button class="nav-btn" onclick="show(7)">BTE Fit</button>
+</nav>
+
+<main class="main">
+
+<!-- ========== OVERVIEW ========== -->
+<div class="panel active" id="p0">
+  <div class="section-title">The Opportunity for BTE</div>
+  <div class="section-sub">What the research uncovered and why the timing works</div>
+
+  <div class="highlight">
+    <div class="card-title">BTE Has What Most New Bureaus Do Not</div>
+    <div class="card-body">
+      Most service bureaus launch with software access and nothing else. No brand, no content, no systems, no specialization. BTE already has an industry-specific brand (transportation, construction, contractors, tech), a content production engine running across multiple platforms, a CRM and onboarding system in place, and a mentorship program in development that doubles as a recruitment tool.
+      <br><br>
+      <strong>The gap is not credibility or infrastructure. The gap is choosing the right software partner and building the preparer network.</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">What Changes When BTE Becomes a Bureau</div>
+    <div class="card-body">
+      <strong>Revenue is no longer capped by internal capacity.</strong> Every preparer who joins the BTE network and files returns through BTE-branded software generates revenue per return, per bank product, and per season, without BTE preparing those returns directly.
+      <br><br>
+      <strong>The mentorship program becomes the front door.</strong> Instead of marketing software, BTE markets guidance, industry expertise, and a support system. Preparers join for the mentorship and stay for the platform.
+      <br><br>
+      <strong>BTE's industry focus becomes a competitive advantage.</strong> Generic bureaus sell software. BTE sells specialization: "We know your clients because we serve the same industries."
+    </div>
+  </div>
+
+  <div class="num-grid">
+    <div class="num-card">
+      <div class="num-val">$15-40</div>
+      <div class="num-lbl">Revenue per bank product</div>
+    </div>
+    <div class="num-card">
+      <div class="num-val">350+</div>
+      <div class="num-lbl">Bank products/year target</div>
+    </div>
+    <div class="num-card">
+      <div class="num-val">6-7 Figures</div>
+      <div class="num-lbl">Annual revenue potential</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Core Services a Bureau Provides</div>
+    <div class="card-body">
+      <strong>1. White-labeled tax software</strong> with BTE branding that preparers use to file returns
+      <br><br>
+      <strong>2. Bank product processing</strong> (refund transfers, refund advances) where BTE earns a fee per funded product
+      <br><br>
+      <strong>3. Training and onboarding</strong> for new and existing tax preparers
+      <br><br>
+      <strong>4. Technical support</strong> during tax season
+      <br><br>
+      <strong>5. Compliance oversight</strong> ensuring all preparers meet IRS requirements
+      <br><br>
+      <strong>6. E-filing transmission</strong> through BTE's EFIN or authorized transmitter partnerships
+    </div>
+  </div>
+</div>
+
+<!-- ========== PLATFORMS ========== -->
+<div class="panel" id="p1">
+  <div class="section-title">Best Platforms for Service Bureaus</div>
+  <div class="section-sub">Software partners that enable the service bureau model</div>
+
+  <div class="compare-grid">
+    <div class="compare-card featured">
+      <div class="compare-name">TaxSlayer Pro</div>
+      <div class="compare-price">$1,495+ <span>/year per license</span></div>
+      <div class="compare-detail">
+        <strong>Best for: Established offices scaling to a bureau.</strong> Full service bureau program with white-label branding, integrated bank products (TPG, EPS, Refund Advantage, Refundo), management dashboard, sub-office setup, real-time reporting. Largest bank product partner network. Strong training resources.
+      </div>
+    </div>
+    <div class="compare-card featured">
+      <div class="compare-name">MyTaxPrepOffice</div>
+      <div class="compare-price">$695-1,295 <span>/year per license</span></div>
+      <div class="compare-detail">
+        <strong>Best for: Lower startup cost.</strong> Affordable entry point. Cloud-based, works on any device. White-label branding, integrated bank products (TPG, EPS, Refund Advantage, Refundo). 4.5/5 on Capterra (227 reviews). Good for building a preparer network without heavy upfront investment.
+      </div>
+    </div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="compare-name">Sigma Tax Pro</div>
+      <div class="compare-price">Custom <span>pricing</span></div>
+      <div class="compare-detail">
+        <strong>Best for: Full white-label control.</strong> Company-branded professional tax software. Management dashboard for sub-offices, return review, real-time reports. Focused specifically on the service bureau model. Provides training and onboarding support.
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-name">UltimateTax</div>
+      <div class="compare-price">Free* <span>with 30+ bank products</span></div>
+      <div class="compare-detail">
+        <strong>Best for: Volume-based operations.</strong> Free software if you fund 30+ bank products per season with TPG. Long partnership with TPG since 2006. Average bank product fee ~$93. Good for bureaus focused on refund transfer revenue.
+      </div>
+    </div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="compare-name">Drake Tax</div>
+      <div class="compare-price">$349-1,200+ <span>/year</span></div>
+      <div class="compare-detail">
+        <strong>Best for: Professional-grade accuracy.</strong> 4.6/5 on G2. Fixed pricing, unlimited returns. Lightning-fast data entry. Strong among CPAs. However, not as focused on the service bureau model specifically, more of a standalone software.
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-name">SwiftFP</div>
+      <div class="compare-price">Custom <span>packages</span></div>
+      <div class="compare-detail">
+        <strong>Best for: Turnkey service bureau setup.</strong> Specifically markets "become a service bureau" packages. Targets business owners, tax preparers, salespeople, and entrepreneurs. Claims 6-7 figure revenue potential.
+      </div>
+    </div>
+  </div>
+
+  <div class="gold-box">
+    <strong>Recommendation for BTE:</strong> Start with <strong>MyTaxPrepOffice</strong> for the lowest barrier to entry ($695/license, cloud-based, strong reviews) or <strong>TaxSlayer Pro</strong> if the budget allows for a more established platform with a larger bank product network. Both offer full white-label branding under the BTE name.
+  </div>
+</div>
+
+<!-- ========== STARTUP ========== -->
+<div class="panel" id="p2">
+  <div class="section-title">Startup Requirements</div>
+  <div class="section-sub">What BTE needs before launching as a service bureau</div>
+
+  <div class="card">
+    <div class="card-title">1. IRS Credentials</div>
+    <div class="card-body">
+      <strong>EFIN (Electronic Filing Identification Number):</strong> Required to e-file returns. Applied through IRS e-Services portal. Includes credit check, tax compliance check, criminal background check, and fingerprinting. Takes up to 45 days. No fee. BTE likely already has this.
+      <br><br>
+      <strong>PTIN (Preparer Tax Identification Number):</strong> Required for every individual who prepares returns for compensation. $18.75/year. 15-minute online application. Each preparer in the network needs their own PTIN.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">2. Software Partnership</div>
+    <div class="card-body">
+      Sign a service bureau agreement with a software provider (TaxSlayer Pro, MyTaxPrepOffice, Sigma, etc.). This gives BTE access to white-labeled software that can be distributed to sub-offices and independent preparers.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">3. Bank Product Partnerships</div>
+    <div class="card-body">
+      Enroll with one or more bank product providers to offer refund transfers and refund advances:
+      <br><br>
+      <strong>Santa Barbara TPG:</strong> Largest provider. Bank fee $44.95/product. Average total fee ~$93.
+      <br><br>
+      <strong>EPS (Pathward):</strong> Low-cost payment products. Strong for interest-free advances.
+      <br><br>
+      <strong>Refund Advantage:</strong> Aggressive incentives, 43,000+ tax offices served, $1B+ in advance loans last year.
+      <br><br>
+      <strong>Refundo:</strong> Leave-office-with-check option. Prepaid cards available.
+      <br><br>
+      Most software platforms integrate with all four.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">4. Business Infrastructure</div>
+    <div class="card-body">
+      <strong>Business entity:</strong> BTE already has this.
+      <br><br>
+      <strong>Business license:</strong> Already in place.
+      <br><br>
+      <strong>E&O insurance:</strong> Errors and omissions coverage recommended for bureau operations.
+      <br><br>
+      <strong>Support system:</strong> Phone/email/chat support infrastructure for preparers, especially critical during January-April.
+      <br><br>
+      <strong>Training program:</strong> Onboarding materials, software tutorials, tax law updates.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">5. Prior Experience Benchmark</div>
+    <div class="card-body">
+      Wolters Kluwer (industry authority) recommends a <strong>prior tax season history of funding approximately 350+ bank products</strong> before launching a service bureau. This benchmark indicates the bureau has enough volume experience to support a preparer network.
+    </div>
+  </div>
+
+  <div class="alert">
+    <strong>Key Barrier:</strong> The 350+ bank products benchmark is the primary barrier to entry. If BTE does not yet have this volume, the first phase should focus on building volume through direct preparation before transitioning to the bureau model.
+  </div>
+</div>
+
+<!-- ========== COSTS ========== -->
+<div class="panel" id="p3">
+  <div class="section-title">Cost Structure</div>
+  <div class="section-sub">What it costs to launch and operate a service bureau</div>
+
+  <div class="card">
+    <div class="card-title">Year 1 Startup Costs (Estimated)</div>
+    <div class="card-body">
+      <strong>Software licenses (5 preparers):</strong> $3,475 - $7,475/year
+      <br>Based on MyTaxPrepOffice ($695/license) to TaxSlayer Pro ($1,495/license)
+      <br><br>
+      <strong>IRS credentials:</strong> ~$100 (PTINs for team, EFIN if needed)
+      <br><br>
+      <strong>E&O Insurance:</strong> $500 - $2,000/year depending on coverage
+      <br><br>
+      <strong>Training development:</strong> $500 - $2,000 (materials, videos, documentation)
+      <br><br>
+      <strong>Marketing/recruitment:</strong> $1,000 - $3,000 (ads, outreach, networking)
+      <br><br>
+      <strong>Support infrastructure:</strong> $0 - $500 (phone system, help desk, already have GHL)
+    </div>
+  </div>
+
+  <div class="num-grid">
+    <div class="num-card">
+      <div class="num-val">$5,575</div>
+      <div class="num-lbl">Low-end Year 1</div>
+    </div>
+    <div class="num-card">
+      <div class="num-val">$15,075</div>
+      <div class="num-lbl">High-end Year 1</div>
+    </div>
+    <div class="num-card">
+      <div class="num-val">$695</div>
+      <div class="num-lbl">Cost per new preparer</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Ongoing Costs Per Preparer</div>
+    <div class="card-body">
+      <strong>Software license:</strong> $695 - $1,495/year per preparer
+      <br><br>
+      <strong>E-file fees:</strong> $15 - $20 per return (some platforms include this)
+      <br><br>
+      <strong>Bank product fees:</strong> Deducted from client refund, not an out-of-pocket cost for BTE
+      <br><br>
+      <strong>Support time:</strong> Estimated 2-5 hours per preparer per month during tax season
+    </div>
+  </div>
+
+  <div class="success">
+    <strong>Important:</strong> The service bureau model is largely self-funding once operational. Bank product fees are deducted directly from client refunds, and software license fees can be passed through to preparers at a markup. The primary out-of-pocket costs are the initial software investment and marketing.
+  </div>
+</div>
+
+<!-- ========== REVENUE ========== -->
+<div class="panel" id="p4">
+  <div class="section-title">Revenue Opportunities</div>
+  <div class="section-sub">Multiple income streams from the service bureau model</div>
+
+  <div class="card">
+    <div class="card-title">1. Bank Product Fees (Primary Revenue)</div>
+    <div class="card-body">
+      Every time a preparer in the network files a return with a bank product (refund transfer), BTE earns a <strong>service bureau fee</strong> that is automatically deducted from the client's refund.
+      <br><br>
+      <strong>Average fee per funded bank product: $15 - $40</strong>
+      <br><br>
+      This is the #1 revenue driver. At 500 bank products per season, that is $7,500 - $20,000 in passive revenue.
+      <br><br>
+      At scale (2,000+ products), this becomes $30,000 - $80,000+ per season.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">2. Software License Fees</div>
+    <div class="card-body">
+      BTE purchases licenses at wholesale (e.g., $695/license from MyTaxPrepOffice) and resells to preparers at a markup.
+      <br><br>
+      <strong>Example: Buy at $695, sell at $995 - $1,200 = $300 - $505 profit per preparer.</strong>
+      <br><br>
+      With 20 preparers, that is $6,000 - $10,100/year in license margin alone.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">3. E-File Transmission Fees</div>
+    <div class="card-body">
+      Some service bureaus charge $5 - $15 per e-filed return as a technology/transmission fee. At 2,000 returns, this generates $10,000 - $30,000.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">4. Training and Consulting Fees</div>
+    <div class="card-body">
+      Charge preparers for onboarding, annual training, and tax law update sessions. Common range: $200 - $500 per preparer per year. Also an opportunity to offer continuing education (CE) credits.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">5. Volume Rebates and Incentives</div>
+    <div class="card-body">
+      Bank product providers offer rebates based on volume. Higher volume = higher per-product rebates. Some software providers offer free licenses at certain volume thresholds (e.g., UltimateTax: free software with 30+ bank products).
+    </div>
+  </div>
+
+  <div class="highlight">
+    <div class="card-title">Revenue Projection: Year 2-3</div>
+    <div class="card-body">
+      <strong>Conservative scenario (20 preparers, 1,000 bank products/season):</strong>
+      <br>Bank product fees: $15,000 - $40,000
+      <br>License markup: $6,000 - $10,000
+      <br>E-file fees: $5,000 - $15,000
+      <br>Training: $4,000 - $10,000
+      <br><strong>Total: $30,000 - $75,000/year</strong>
+      <br><br>
+      <strong>Growth scenario (50 preparers, 5,000 bank products/season):</strong>
+      <br>Bank product fees: $75,000 - $200,000
+      <br>License markup: $15,000 - $25,000
+      <br>E-file fees: $25,000 - $75,000
+      <br>Training: $10,000 - $25,000
+      <br><strong>Total: $125,000 - $325,000/year</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ========== COMPLIANCE ========== -->
+<div class="panel" id="p5">
+  <div class="section-title">Compliance Requirements</div>
+  <div class="section-sub">IRS regulations and legal obligations for service bureaus</div>
+
+  <div class="card">
+    <div class="card-title">IRS Requirements</div>
+    <div class="card-body">
+      <strong>EFIN:</strong> BTE needs an active EFIN as an authorized e-file provider. Requires suitability check (credit, criminal background, tax compliance). Takes up to 45 days.
+      <br><br>
+      <strong>PTIN:</strong> Every preparer in the network must have a valid, current PTIN ($18.75/year). Must be renewed annually.
+      <br><br>
+      <strong>Circular 230:</strong> Governs practice before the IRS. Service bureau must ensure all preparers comply with ethical standards and due diligence requirements.
+      <br><br>
+      <strong>Due Diligence:</strong> IRS requires due diligence on EITC, CTC, AOTC, and HOH claims. Service bureau is responsible for ensuring preparers follow these rules. Penalties of $600+ per failure.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">State Requirements</div>
+    <div class="card-body">
+      Seven states have additional preparer licensing requirements: <strong>California, Connecticut, Illinois, Nevada, New York, Oregon,</strong> and <strong>Maryland.</strong>
+      <br><br>
+      If BTE recruits preparers in these states, those preparers must meet state-specific registration, education, and testing requirements. Missouri does not have additional state licensing for tax preparers beyond the federal PTIN.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Data Security</div>
+    <div class="card-body">
+      <strong>IRS Publication 4557:</strong> Safeguarding taxpayer data. Service bureaus must have a written information security plan.
+      <br><br>
+      <strong>FTC Safeguards Rule:</strong> Requires financial institutions (including tax preparers) to develop, implement, and maintain a comprehensive security program.
+      <br><br>
+      <strong>Practical requirements:</strong> Encrypted data transmission, secure client portals, multi-factor authentication, employee background checks, incident response plan.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Bank Product Compliance</div>
+    <div class="card-body">
+      Each bank product provider has enrollment requirements. BTE must register with each provider (TPG, EPS, Refund Advantage, Refundo) and maintain compliance with their terms. Annual re-enrollment is typically required.
+    </div>
+  </div>
+
+  <div class="alert">
+    <strong>Liability note:</strong> As a service bureau, BTE assumes oversight responsibility for the preparers in its network. If a preparer in the BTE network commits fraud or files inaccurate returns, BTE's EFIN and reputation are on the line. Robust screening, training, and monitoring are essential.
+  </div>
+</div>
+
+<!-- ========== RECRUITMENT ========== -->
+<div class="panel" id="p6">
+  <div class="section-title">Recruitment Models</div>
+  <div class="section-sub">How to build a network of tax preparers under BTE</div>
+
+  <div class="card">
+    <div class="card-title">Model 1: Independent Preparer Network</div>
+    <div class="card-body">
+      Recruit independent tax preparers who already have a client base but need software, bank products, and support. They operate their own offices under their own name but use BTE-branded (white-label) software.
+      <br><br>
+      <strong>Pros:</strong> Low overhead for BTE, preparers bring their own clients, scales quickly.
+      <br><br>
+      <strong>Cons:</strong> Less brand control, quality varies, support demands during tax season.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Model 2: Sub-Office Model</div>
+    <div class="card-body">
+      Open branded BTE sub-offices in new locations, staffed by recruited or trained preparers. These offices operate fully under the BTE brand.
+      <br><br>
+      <strong>Pros:</strong> Full brand control, consistent quality, stronger client experience.
+      <br><br>
+      <strong>Cons:</strong> Higher overhead (rent, equipment, staffing), slower to scale.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Model 3: Hybrid (Recommended for BTE)</div>
+    <div class="card-body">
+      Combine both models. Start with 5-10 independent preparers using BTE software (low cost, fast to launch), then selectively open 1-2 branded sub-offices in high-demand areas as revenue grows.
+      <br><br>
+      <strong>Pros:</strong> Low risk launch, revenue from day one, brand expansion over time.
+      <br><br>
+      <strong>Cons:</strong> Requires managing two operational models simultaneously.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Where to Find Preparers</div>
+    <div class="card-body">
+      <strong>IRS PTIN directory:</strong> Public directory of registered preparers searchable by location.
+      <br><br>
+      <strong>Tax preparer forums and Facebook groups:</strong> Active communities where preparers look for software deals and bureau partnerships.
+      <br><br>
+      <strong>Local networking:</strong> Tax professional associations, CPA societies, chamber of commerce events.
+      <br><br>
+      <strong>Direct outreach:</strong> Cold outreach to independent preparers offering better software pricing, training, and bank product access.
+      <br><br>
+      <strong>Social media:</strong> BTE's content channels can target preparers (separate from client-facing content).
+      <br><br>
+      <strong>Referral incentives:</strong> Offer existing network preparers a bonus for referring new preparers who join the BTE bureau.
+    </div>
+  </div>
+</div>
+
+<!-- ========== BTE FIT ========== -->
+<div class="panel" id="p7">
+  <div class="section-title">BTE Fit Analysis</div>
+  <div class="section-sub">Is the service bureau model right for BTE right now?</div>
+
+  <div class="card">
+    <div class="card-title">Strengths BTE Brings</div>
+    <div class="card-body">
+      <strong>Industry specialization:</strong> BTE serves transportation, construction, contractors, tech, and startups. This niche focus is a strong differentiator when recruiting preparers who serve similar industries.
+      <br><br>
+      <strong>Brand and content infrastructure:</strong> BTE already has a professional brand identity, content production pipeline, social media presence, and marketing systems that most service bureaus lack.
+      <br><br>
+      <strong>Technology stack:</strong> GHL, Dubsado, Zoho, and existing automation systems can support preparer onboarding and communication.
+      <br><br>
+      <strong>Mentorship Program:</strong> The mentorship program already in development aligns perfectly with the training component of a service bureau. This can be a recruitment tool: "Join BTE and get mentorship, software, and bank products."
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Gaps to Address</div>
+    <div class="card-body">
+      <strong>Volume benchmark:</strong> 350+ bank products per season is the industry standard for launching a bureau. BTE needs to assess current volume.
+      <br><br>
+      <strong>Support capacity:</strong> Tax season support for a preparer network requires dedicated availability (January - April). BTE needs a plan for handling support volume.
+      <br><br>
+      <strong>Software partnership:</strong> No software partnership is in place yet. This is the first concrete step.
+      <br><br>
+      <strong>Preparer network:</strong> BTE does not currently have a network of independent preparers. Building this takes 6-12 months.
+    </div>
+  </div>
+
+  <div class="highlight">
+    <div class="card-title">Recommended Timeline</div>
+    <div class="card-body">
+      <strong>Phase 1 (June - September 2026): Research and Setup</strong>
+      <br>Finalize software partner selection. Enroll in bank product programs. Build training materials. Begin preparer recruitment marketing.
+      <br><br>
+      <strong>Phase 2 (October - December 2026): Soft Launch</strong>
+      <br>Onboard 5-10 independent preparers. Test white-label software. Run pilot with bank products. Refine support workflows.
+      <br><br>
+      <strong>Phase 3 (January - April 2027): First Full Season</strong>
+      <br>Full operations for the 2026 tax filing season. Track volume, revenue per preparer, support hours, and bank product funding rates.
+      <br><br>
+      <strong>Phase 4 (May - June 2027): Evaluate and Scale</strong>
+      <br>Analyze first season data. Decide whether to scale, adjust, or expand to sub-office model.
+    </div>
+  </div>
+
+  <div class="success">
+    <strong>Bottom line:</strong> The service bureau model is a strong fit for BTE's long-term vision. The mentorship program, industry specialization, and existing brand infrastructure provide a competitive advantage that most new bureaus do not have. The recommended approach is to launch lean with a small preparer network in Q4 2026 and scale based on first-season results.
+  </div>
+</div>
+
+</main>
+
+<div class="footer">
+  Prepared by our internal team &middot; BTE Operations &middot; June 2026 &middot; Confidential
+</div>
+
+<script>
+function show(i){
+  document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('active',i===j));
+  document.querySelectorAll('.nav-btn').forEach((b,j)=>b.classList.toggle('active',i===j));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
